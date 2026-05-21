@@ -1,0 +1,53 @@
+.mascot {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mascot__svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+}
+
+.mascot--idle .mascot__svg {
+    animation: mascot-float 2s ease-in-out infinite;
+}
+
+@keyframes mascot-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.mascot__zzz {
+    animation: zzz-fade 3s linear infinite;
+}
+
+@keyframes zzz-fade {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(5px, -10px);
+    }
+}

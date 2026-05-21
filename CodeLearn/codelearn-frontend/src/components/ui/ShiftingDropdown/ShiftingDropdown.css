@@ -1,0 +1,300 @@
+/* ─── Nav Container ─── */
+.sdd-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ─── Trigger Wrapper ─── */
+.sdd-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+/* ─── Trigger Button ─── */
+.sdd-trigger {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.sdd-wrapper:hover .sdd-trigger {
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+}
+
+.sdd-chevron {
+    opacity: 0.5;
+    transition: transform 0.2s ease;
+}
+
+.sdd-wrapper:hover .sdd-chevron {
+    transform: rotate(180deg);
+}
+
+/* ─── Dropdown Panel ─── */
+.sdd-panel {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding-top: 8px;
+    /* The "Hover Bridge" gap */
+    z-index: 9999;
+    min-width: 280px;
+}
+
+.sdd-wrapper:hover .sdd-panel {
+    display: block;
+}
+
+/* ─── Actual Content Card (Container) ─── */
+.sdd-panel>div {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    padding: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.sdd-languages {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px !important;
+}
+
+.sdd-items {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 6px !important;
+}
+
+/* ════════════════════════
+   Tab Content: Languages
+   ════════════════════════ */
+.sdd-languages__label {
+    font-size: 11px;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.sdd-languages__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sdd-languages__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.sdd-languages__item:hover {
+    background: var(--bg-secondary);
+}
+
+.sdd-languages__icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--accent-subtle);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sdd-languages__name {
+    flex: 1;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+}
+
+.sdd-languages__badge {
+    font-size: 10px;
+    font-weight: var(--font-weight-bold);
+    padding: 2px 7px;
+    border-radius: var(--radius-full);
+    background: var(--accent-subtle);
+    color: var(--accent);
+    border: 1px solid var(--border);
+}
+
+.sdd-languages__divider {
+    height: 1px;
+    background: var(--border);
+    margin: 12px 0 10px;
+}
+
+.sdd-languages__soon {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.sdd-languages--loading {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sdd-languages__skeleton {
+    height: 48px;
+    width: 100%;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+    animation: pulse-soft 2s ease-in-out infinite;
+}
+
+@keyframes pulse-soft {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* ════════════════════════
+   Dropdown Items Unified Layout
+   ════════════════════════ */
+.sdd-items {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sdd-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    transition: background var(--transition-fast);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sdd-item:hover {
+    background: var(--bg-secondary);
+}
+
+.sdd-item__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sdd-item__icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--accent-subtle);
+    border: 1px solid var(--border);
+    color: var(--accent-orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sdd-item__text {
+    display: flex;
+    flex-direction: column;
+}
+
+.sdd-item__title {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.sdd-item__desc {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    margin: 2px 0 0;
+    line-height: 1.3;
+}
+
+.sdd-item__arrow {
+    color: var(--text-muted);
+    opacity: 0.5;
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.sdd-item:hover .sdd-item__arrow {
+    transform: translateX(2px);
+    opacity: 1;
+    color: var(--accent-orange);
+}
+
+/* ════════════════════════
+   Tab Content: Community (Stats)
+   ════════════════════════ */
+.sdd-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 0 12px;
+}
+
+.sdd-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 14px 8px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.sdd-stat-num {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-extrabold);
+    color: var(--accent-orange);
+    line-height: 1;
+}
+
+.sdd-stat-label {
+    font-size: 10px;
+    color: var(--text-secondary);
+    line-height: 1.3;
+}

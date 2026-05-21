@@ -1,0 +1,32 @@
+/* Smooth 600ms theme transitions — colors + atmospheric background */
+
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition:
+    background var(--transition-theme),
+    background-color var(--transition-theme),
+    background-image var(--transition-theme),
+    color var(--transition-theme),
+    border-color var(--transition-theme),
+    fill var(--transition-theme),
+    stroke var(--transition-theme),
+    box-shadow var(--transition-theme),
+    outline-color var(--transition-theme) !important;
+}
+
+html.theme-transitioning body {
+  transition: background var(--transition-theme) !important;
+}
+
+/* Prevent transition flash on first paint */
+html:not(.theme-ready) *,
+html:not(.theme-ready) *::before,
+html:not(.theme-ready) *::after {
+  transition: none !important;
+}
+
+html:not(.theme-ready) body {
+  transition: none !important;
+}

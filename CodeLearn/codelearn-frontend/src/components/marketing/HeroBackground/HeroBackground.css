@@ -1,0 +1,192 @@
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Dot grid — 21st-style */
+.hero-bg__grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--color-grid-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
+}
+
+/* Center spotlight */
+.hero-bg__spotlight {
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(900px, 120vw);
+  height: 70%;
+  background: radial-gradient(
+    ellipse at center,
+    var(--accent-glow) 0%,
+    transparent 65%
+  );
+  opacity: 0.45;
+  animation: hero-spotlight-pulse 8s ease-in-out infinite;
+}
+
+@keyframes hero-spotlight-pulse {
+  0%, 100% { opacity: 0.4; transform: translateX(-50%) scale(1); }
+  50% { opacity: 0.55; transform: translateX(-50%) scale(1.05); }
+}
+
+/* Aurora beams */
+.hero-bg__beam {
+  position: absolute;
+  width: 40%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent),
+    transparent
+  );
+  opacity: 0.15;
+  filter: blur(1px);
+}
+
+.hero-bg__beam--1 {
+  top: 30%;
+  left: -10%;
+  transform: rotate(-12deg);
+  animation: hero-beam-sweep 12s ease-in-out infinite;
+}
+
+.hero-bg__beam--2 {
+  top: 55%;
+  right: -10%;
+  transform: rotate(8deg);
+  animation: hero-beam-sweep 14s ease-in-out infinite reverse;
+}
+
+@keyframes hero-beam-sweep {
+  0%, 100% { opacity: 0.08; transform: rotate(-12deg) translateX(0); }
+  50% { opacity: 0.2; transform: rotate(-12deg) translateX(8%); }
+}
+
+.hero-bg__mesh {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-hero-mesh);
+}
+
+.hero-bg__blobs {
+  position: absolute;
+  inset: -20%;
+}
+
+.hero-bg__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.45;
+  animation: hero-blob-drift 18s ease-in-out infinite;
+}
+
+.hero-bg__blob--1 {
+  width: 45vw;
+  height: 45vw;
+  max-width: 480px;
+  max-height: 480px;
+  top: -10%;
+  left: -5%;
+  background: var(--accent-glow);
+}
+
+.hero-bg__blob--2 {
+  width: 35vw;
+  height: 35vw;
+  max-width: 380px;
+  max-height: 380px;
+  top: 20%;
+  right: -8%;
+  background: var(--accent-subtle);
+  animation-delay: -6s;
+  animation-duration: 22s;
+}
+
+.hero-bg__blob--3 {
+  width: 30vw;
+  height: 30vw;
+  max-width: 320px;
+  max-height: 320px;
+  bottom: 0;
+  left: 30%;
+  background: var(--accent-glow);
+  animation-delay: -12s;
+  animation-duration: 20s;
+}
+
+@keyframes hero-blob-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(3%, 5%) scale(1.05); }
+  66% { transform: translate(-4%, 2%) scale(0.95); }
+}
+
+.hero-bg__snippets {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-bg__snippet {
+  position: absolute;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: clamp(0.65rem, 1.2vw, 0.78rem);
+  color: var(--text-muted);
+  opacity: 0.4;
+  white-space: nowrap;
+  animation: hero-snippet-float linear infinite;
+  user-select: none;
+}
+
+[data-theme='dusk'] .hero-bg__snippet,
+[data-theme='midnight'] .hero-bg__snippet {
+  opacity: 0.28;
+}
+
+.hero-bg__snippet code {
+  padding: 6px 12px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+}
+
+@keyframes hero-snippet-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-14px) rotate(1deg); }
+}
+
+/* Subtle grain */
+.hero-bg__noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.hero-bg__fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(to bottom, transparent 0%, var(--bg-secondary) 100%);
+  opacity: 0.9;
+}
+
+@media (max-width: 640px) {
+  .hero-bg__snippet:nth-child(n + 5) {
+    display: none;
+  }
+}

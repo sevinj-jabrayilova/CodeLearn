@@ -1,0 +1,19 @@
+.settings-page h1 {
+  margin-bottom: var(--spacing-xl);
+}
+
+.settings-section {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+}
+
+.settings-section h2 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--spacing-xs);
+}
+
+.settings-section p {
+  margin-bottom: var(--spacing-md);
+}
